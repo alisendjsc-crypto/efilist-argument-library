@@ -89,22 +89,30 @@ and never to make a check pass.
 - **The "one sentence" in `differs_by` is not machine-checked.** The validator checks only that it is a
   non-empty ASCII string.
 
-## Known limitation on a checkout that has pruned canons (added 2026-10-30)
+## Why `--self-test` failed here, and the two real causes (fixed 2026-10-30)
 
-`shapes_judgments_gate.py --self-test` **cannot run on a checkout that does not carry
-`project_canon_v38_48.json` at md5 `c971855b153a297f182503c342b3659c`.** Measured on deck,
-2026-10-30: the file is neither in the working tree nor in git history, because the canon
-rename convention prunes superseded canons and that prune travelled with the history. The
-gate raises `LookupError` from `pinned.py` and exits **1** — it fails loudly, which is the
-correct behaviour and was verified rather than assumed (an earlier reading of `exit 0` in a
-session note was the exit status of `tail`, not of the gate; corrected here).
+For part of 2026-10-30 this gate could not run on deck and the first diagnosis was that its pinned
+canon had been pruned by the rename convention. **That diagnosis was wrong**, and the correction
+matters because the wrong version had been written into this README.
 
-**What still works on such a checkout:** `shape_validator_v0_1.py --self-test --check`
-(GREEN, 59/59), `--embedded`, and validation of any staging file. **What does not:**
-`shapes_judgments_gate.py`, and any instrument that pins a canon this checkout lacks.
+Two ordinary environment faults, both now fixed:
 
-**Do not re-pin the gate to a canon that happens to be present.** The pin names the canon
-that existed when the judgment was made; re-pointing it would leave the gate asserting
-something true of a document the judgment was never made against. The fix is to fetch or
-restore `project_canon_v38_48.json` at its md5 from a checkout that has it. Filed as
-`T-20261031-fb5d` in the herd.
+1. **Deck's clone of this repository was shallow — six commits, with `.git/shallow` present.** The
+   canon `project_canon_v38_48.json` at md5 `c971855b` was never pruned; deck simply did not have the
+   history that `pinned.py` reads. `git fetch --unshallow origin` brought 367 commits and the lookup
+   resolved immediately.
+2. **The game repository was absent from deck.** With the canon resolved, the gate then failed with
+   `the scholar file is not readable at 20999eb9 here` and exit 2, because it reads
+   `data/flagship/scholar-objections_v1_1.json` out of `~/D/Argue the Argument` at commit
+   `76cbbd13`. It was copied over from titan, where it already sat at that commit.
+
+After both: `python3 argument_shapes/shapes_judgments_gate.py --self-test` → **exit 0, 16 of 16**.
+
+**The lesson is about diagnosis, not about this gate.** "The pinned canon is missing" and "this
+clone is shallow" produce the identical `LookupError`. The distinguishing test is one command —
+`ls .git/shallow` — and it costs a second. Run it before concluding anything about pruned history,
+and check the pin's own error text: a genuine prune names a file that a *sibling* checkout also
+lacks, while a shallow clone names a file that the remote's history has all along.
+
+**Before concluding an instrument is broken, run it on the host that has the dependencies.** The
+same gate was green on titan the whole time.
