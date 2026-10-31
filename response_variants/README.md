@@ -25,3 +25,17 @@ python3 response_variants/response_variant_validator_v0_1.py <fragment.json>
 
 A floor is not a census: gate2 still reads every variant against his bar. The pilot's seven nodes (RV-7) live in the
 relief variant's builder, read from the design's measurement record at its md5, not in the validator.
+
+## Known limitation on a checkout that has pruned canons (added 2026-10-30)
+
+`response_variant_validator_v0_1.py --self-test --check` **cannot run on a checkout that
+does not carry `project_canon_v38_52.json` at md5 `9697f796baacc7c54bd8212057f4e486`.**
+Measured on deck, 2026-10-30: absent from the working tree and from git history. The
+validator raises `LookupError` from `pinned.py` and exits **1** — loudly, which is correct.
+
+**What still works there:** `--embedded` (PASS) and validation of any staging file.
+**What does not:** `--self-test --check`.
+
+**Do not re-pin to a canon that happens to be present** — the pin records which canon the
+checks were built against. Restore `project_canon_v38_52.json` at its md5 instead.
+Filed as `T-20261031-fb5d` in the herd.

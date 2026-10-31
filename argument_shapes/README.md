@@ -88,3 +88,23 @@ and never to make a check pass.
   reads in V3 (design section 4).
 - **The "one sentence" in `differs_by` is not machine-checked.** The validator checks only that it is a
   non-empty ASCII string.
+
+## Known limitation on a checkout that has pruned canons (added 2026-10-30)
+
+`shapes_judgments_gate.py --self-test` **cannot run on a checkout that does not carry
+`project_canon_v38_48.json` at md5 `c971855b153a297f182503c342b3659c`.** Measured on deck,
+2026-10-30: the file is neither in the working tree nor in git history, because the canon
+rename convention prunes superseded canons and that prune travelled with the history. The
+gate raises `LookupError` from `pinned.py` and exits **1** — it fails loudly, which is the
+correct behaviour and was verified rather than assumed (an earlier reading of `exit 0` in a
+session note was the exit status of `tail`, not of the gate; corrected here).
+
+**What still works on such a checkout:** `shape_validator_v0_1.py --self-test --check`
+(GREEN, 59/59), `--embedded`, and validation of any staging file. **What does not:**
+`shapes_judgments_gate.py`, and any instrument that pins a canon this checkout lacks.
+
+**Do not re-pin the gate to a canon that happens to be present.** The pin names the canon
+that existed when the judgment was made; re-pointing it would leave the gate asserting
+something true of a document the judgment was never made against. The fix is to fetch or
+restore `project_canon_v38_48.json` at its md5 from a checkout that has it. Filed as
+`T-20261031-fb5d` in the herd.
