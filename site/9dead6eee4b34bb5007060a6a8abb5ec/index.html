@@ -8,6 +8,11 @@
 <meta name="generator" content="tools/mundane_page.py">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="mundane-page-status" content="ghost, unlisted, not-announced">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wuld-layer.css">
+<script src="/wuld-layer.js" defer></script>
 <style>
 :root {
   --bg:#0f0e0c; --ink:#e8e4dc; --mute:#8c887f; --rule:#2b2823; --accent:#b8ac95;
@@ -25,21 +30,21 @@ body {
 }
 a { color:var(--accent); text-decoration:none; }
 a:hover { color:var(--ink); text-decoration:underline; }
-code, .mono { font-family:'JetBrains Mono','SFMono-Regular','Courier New',monospace; font-size:0.86em; }
+code, .mono { font-family:'IBM Plex Mono','JetBrains Mono','SFMono-Regular','Courier New',monospace; font-size:0.86em; }
 .wrap, main, header.hero, footer.footer { max-width:920px; margin:0 auto; padding:0 1.5rem; }
 
 /* hero */
 header.hero { padding-top:3rem; padding-bottom:1.6rem; border-bottom:1px solid var(--rule); }
-.kicker { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em;
+.kicker { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.12em;
   text-transform:uppercase; color:var(--mute); margin:0 0 1rem; }
 h1 { font-weight:500; font-size:2.15rem; line-height:1.15; margin:0 0 0.9rem; letter-spacing:-0.01em; }
 .standfirst { font-size:1.12rem; color:#d5d0c6; margin:0 0 1.1rem; max-width:44em; }
-.stamp { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--mute);
+.stamp { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px; color:var(--mute);
   letter-spacing:0.02em; margin:0; line-height:1.7; }
-.status { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.03em;
+.status { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:11px; letter-spacing:0.03em;
   color:var(--oppose); margin:0 0 0.8rem; border-left:2px solid var(--oppose-dim);
   padding-left:0.7rem; line-height:1.65; }
-.jump { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em;
+.jump { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em;
   margin:0.9rem 0 0; color:var(--mute); }
 .jump a { color:var(--mute); border-bottom:1px solid var(--rule); }
 .jump a:hover { color:var(--accent); border-bottom-color:var(--accent); text-decoration:none; }
@@ -47,7 +52,7 @@ h1 { font-weight:500; font-size:2.15rem; line-height:1.15; margin:0 0 0.9rem; le
 /* panels */
 .panel { border-bottom:1px solid var(--rule); padding:1.7rem 0 1.9rem; }
 .panel h2 { font-weight:500; font-size:1.3rem; margin:0 0 0.75rem; letter-spacing:-0.005em; }
-.panel h3.sub { font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em;
+.panel h3.sub { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.1em;
   text-transform:lowercase; color:var(--mute); font-weight:400; margin:1.5rem 0 0.55rem; }
 .sub-note { color:#6f6b63; font-style:italic; letter-spacing:0; text-transform:none; }
 .panel p { margin:0 0 0.8rem; max-width:46em; }
@@ -60,21 +65,75 @@ h1 { font-weight:500; font-size:2.15rem; line-height:1.15; margin:0 0 0.9rem; le
   margin:1.1rem 0 1.4rem; }
 .tile { background:var(--card); border:1px solid var(--card-border); padding:0.85rem 0.95rem; }
 .tile-n { display:block; font-size:1.7rem; line-height:1.1; color:var(--accent); }
-.tile-label { display:block; font-family:'JetBrains Mono',monospace; font-size:10px;
+.tile-label { display:block; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px;
   letter-spacing:0.08em; text-transform:lowercase; color:var(--mute); margin-top:0.2rem; }
 .tile-note { display:block; font-size:0.82rem; color:#6f6b63; margin-top:0.35rem; line-height:1.4; }
 
-/* polarity bar */
-.bar { display:flex; height:22px; border:1px solid var(--card-border); background:var(--pill);
-  overflow:hidden; max-width:46em; }
-.bar .seg { display:flex; align-items:center; justify-content:center;
-  font-family:'JetBrains Mono',monospace; font-size:10px; color:#12100d; }
-.seg.pol-OPPOSE { background:var(--oppose); }
-.seg.pol-SUPPORT { background:var(--support); }
-.seg.pol-META { background:var(--meta); }
-.seg.pol-MISSING { background:#5a4a4a; }
-.bar-legend { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--mute);
-  margin:0.45rem 0 0; letter-spacing:0.04em; }
+/* THE POLARITY BAR, AS A MEASURING INSTRUMENT IN THE HOUSE LANGUAGE (2026-11-20).
+   The owner called the first build cheap, and he was right for measurable reasons. It was
+   three pastel fills with white numerals set on them -- white on the rust measured 3.53:1,
+   below the 4.5:1 floor for text, so the first numeral was failing contrast outright. The
+   dark slivers between segments were the flex container's background showing through. And a
+   filled block reads as a chart from somewhere else: every other mark on this page is a lit
+   hairline on near-black -- the card's 3px polarity rule, the polarity pill, the layer's
+   tier badges.
+   So the same data is drawn the way the rest of the page draws it, and as a MEASURING
+   INSTRUMENT rather than a decoration: one axis down the middle with a tick per quarter,
+   like the RSI bars in the flagship's panel. The axis is scaled to the larger side, so the
+   bigger arm is exactly its share of the half-track and the smaller arm is read against the
+   same scale; META -- which has no side, because it is about the argument rather than about
+   which way it leans -- is the track itself, dashed. The three hues clear the ground unaided
+   (5.6:1, 9.3:1, 10.2:1), so no numeral is set on a fill. */
+.bar { position:relative; height:96px; max-width:46rem; margin:1.2rem 0 0; }
+/* THE SCALE. Five grain marks across the middle of the track at 0, 25, 50, 75 and 100 --
+   short and dim, the same weight as a graph rule. The first build drew them as 1x5px
+   background gradients and measured as nothing at all on the page; these are elements, so
+   what the stylesheet asks for is what the reader gets. They are drawn in the INK rather
+   than in --line, because --line is a rule on a dark ground and on legible's cream it is
+   the same near-black as the page is not: measured in high-contrast, five invisible ticks.
+   The hue that always reads on the ground the mode has chosen is the one the text uses. */
+/* the ink is `--ink` on this page, in both the dark and the cream palette; there is no
+   `--fg` here, and a `var()` that does not resolve paints NOTHING -- measured: five
+   transparent ticks in both modes, on the first attempt. */
+.bar .grain { position:absolute; top:50%; width:1px; height:7px; background:var(--ink);
+  opacity:.34; transform:translateY(-50%); }
+.bar .grain.g0 { left:0; } .bar .grain.g25 { left:25%; } .bar .grain.g50 { left:50%; }
+.bar .grain.g75 { left:75%; } .bar .grain.g100 { left:calc(100% - 1px); }
+.bar .seg { position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none; }
+.bar .seg::before { content:''; position:absolute; top:50%; height:3px; border-radius:1px;
+  background:currentColor; box-shadow:0 0 10px -1px currentColor; transform:translateY(-50%);
+  transition:filter .18s ease; }
+.bar .seg.pol-OPPOSE { color:var(--oppose); }
+.bar .seg.pol-SUPPORT { color:var(--support); }
+.bar .seg.pol-META { color:var(--meta); }
+/* the arms: each is its share of the LARGER side, so the axis is a common scale */
+.bar .seg.pol-OPPOSE::before { right:50%; width:calc(var(--oppose-share) * var(--scale) * 50%); }
+.bar .seg.pol-SUPPORT::before { left:50%; width:calc(var(--support-share) * var(--scale) * 50%); }
+/* META: the track, dashed, behind the two arms -- no side, so it takes the whole width */
+.bar .seg.pol-META::before { left:0; right:0; width:auto; opacity:.4; box-shadow:none;
+  background:repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px); }
+/* the axis itself, over the arms so the zero point is never hidden */
+.bar .axis { position:absolute; left:50%; top:14px; bottom:14px; width:1px;
+  background:var(--ink); opacity:.5; }
+/* THE TICKS. A flex row over the same `space` geometry as the arms (`space` leaves the first
+   box half a gap wide and the last half a gap), so every label lands over its own point
+   without a measured pixel in the renderer. OPPOSE above the axis, SUPPORT below: the two
+   sides of a see-saw, which is what the axis is. */
+.bar .ticks { position:absolute; left:0; right:0; top:0; bottom:0; display:flex;
+  justify-content:space-between; pointer-events:none; }
+.bar .ticks span { flex:1 1 0; display:flex; justify-content:center; font-size:11px;
+  letter-spacing:.06em; font-variant-numeric:tabular-nums; }
+.bar .ticks .t-OPPOSE { align-items:flex-start; color:var(--oppose); }
+.bar .ticks .t-SUPPORT { align-items:flex-end; color:var(--support); }
+.bar .ticks .t-OPPOSE span { padding-top:1px; }
+.bar .ticks .t-SUPPORT span { padding-bottom:1px; }
+.bar .ticks .n-0 { visibility:hidden; }
+.bar:hover .seg::before { filter:brightness(1.15); }
+@media (prefers-reduced-motion:reduce){ .bar .seg::before{ transition:none; } }
+.bar-legend { font-size:10.5px; color:var(--mute); margin:0.6rem 0 0; letter-spacing:.04em; }
+.bar-legend .k-OPPOSE { color:var(--oppose); }
+.bar-legend .k-SUPPORT { color:var(--support); }
+.bar-legend .k-META { color:var(--meta); }
 
 /* moves table */
 table.moves { border-collapse:collapse; width:100%; max-width:46em; }
@@ -82,38 +141,38 @@ table.moves th { text-align:left; font-weight:400; font-size:0.95rem; padding:0.
   white-space:nowrap; color:#d5d0c6; }
 table.moves td.moves-bar { width:70%; }
 table.moves td.moves-bar span { display:block; height:9px; background:#3b352c; }
-table.moves td.moves-n { font-family:'JetBrains Mono',monospace; font-size:10.5px;
+table.moves td.moves-n { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px;
   color:var(--mute); text-align:right; width:2.5rem; }
 
 /* gap table */
 .table-wrap { overflow-x:auto; margin:0.9rem 0 1rem; }
 table.gap-table, table.edges { border-collapse:collapse; width:100%; font-size:0.94rem; }
-table.gap-table th, table.edges th { font-family:'JetBrains Mono',monospace; font-size:9.5px;
+table.gap-table th, table.edges th { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px;
   letter-spacing:0.09em; text-transform:lowercase; color:var(--mute); font-weight:400;
   text-align:left; padding:0.3rem 0.7rem 0.3rem 0; border-bottom:1px solid var(--rule); }
 table.gap-table td { padding:0.42rem 0.7rem 0.42rem 0; border-bottom:1px solid #1b1915;
   vertical-align:top; color:#cfc9be; }
-table.gap-table td.num { font-family:'JetBrains Mono',monospace; font-size:0.9rem; }
+table.gap-table td.num { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:0.9rem; }
 table.gap-table tr.open td { color:var(--oppose); }
 
 /* filters */
 .filter-bar { display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;
   padding:0.85rem 0; border-bottom:1px solid var(--rule); position:sticky; top:0;
   background:rgba(15,14,12,0.96); backdrop-filter:blur(4px); z-index:5; }
-.filter-label { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.09em;
+.filter-label { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.09em;
   text-transform:lowercase; color:var(--mute); }
-.filter-bar select, .reset-btn { font-family:'JetBrains Mono',monospace; font-size:10.5px;
+.filter-bar select, .reset-btn { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px;
   color:var(--ink); background:var(--card); border:1px solid var(--rule); padding:0.32rem 0.5rem; }
 .reset-btn { color:var(--mute); cursor:pointer; }
 .reset-btn:hover { color:var(--accent); border-color:var(--accent); }
-.showing { margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:10px;
+.showing { margin-left:auto; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px;
   color:var(--mute); letter-spacing:0.05em; }
 .noscript { font-size:0.9rem; color:var(--mute); padding:0.8rem 0; }
 
 /* threads */
 .thread { padding-top:1.5rem; }
 .thread[hidden] { display:none; }
-.thread-head { font-family:'JetBrains Mono',monospace; font-weight:400; font-size:10.5px;
+.thread-head { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-weight:400; font-size:10.5px;
   letter-spacing:0.06em; color:var(--mute); margin:0 0 0.7rem; padding-bottom:0.4rem;
   border-bottom:1px solid #1b1915; }
 .th-surface { color:var(--accent); }
@@ -126,7 +185,7 @@ table.gap-table tr.open td { color:var(--oppose); }
 .card.p-SUPPORT { border-left-color:var(--support); }
 .card.p-META { border-left-color:var(--meta); }
 .meta { display:flex; gap:0.5rem; align-items:baseline; flex-wrap:wrap; margin-bottom:0.7rem;
-  font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em; }
+  font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em; }
 .pol { padding:0.16rem 0.42rem; border:1px solid; text-transform:uppercase; letter-spacing:0.1em; }
 .pol-OPPOSE { color:var(--oppose); border-color:var(--oppose-dim); }
 .pol-SUPPORT { color:var(--support); border-color:var(--support-dim); }
@@ -146,7 +205,7 @@ blockquote.quote { margin:0 0 0.85rem; padding:0 0 0 0.95rem; border-left:2px so
   mask-image:linear-gradient(#000 62%, transparent 100%); }
 .more-check { position:absolute; width:1px; height:1px; opacity:0; }
 .more-check:checked ~ blockquote.clamp { max-height:none; -webkit-mask-image:none; mask-image:none; }
-.more-toggle { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px;
+.more-toggle { display:inline-block; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px;
   letter-spacing:0.06em; color:var(--accent); cursor:pointer; padding:0.3rem 0 0.75rem;
   text-transform:lowercase; }
 .more-toggle:hover { color:var(--ink); text-decoration:underline; }
@@ -158,31 +217,31 @@ blockquote.quote { margin:0 0 0.85rem; padding:0 0 0 0.95rem; border-left:2px so
 /* our reading */
 .ours { border-left:2px solid #2f2a22; background:#131110; padding:0.6rem 0.85rem 0.35rem;
   margin:0 0 0.85rem; }
-.ours-label { display:block; font-family:'JetBrains Mono',monospace; font-size:9px;
+.ours-label { display:block; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9px;
   letter-spacing:0.09em; text-transform:lowercase; color:#6f6b63; margin-bottom:0.3rem; }
-.ours p { margin:0 0 0.35rem; font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+.ours p { margin:0 0 0.35rem; font-family:'IBM Plex Mono','Inter','Segoe UI',system-ui,-apple-system,sans-serif;
   font-size:0.93rem; line-height:1.55; color:#bdb7ab; }
 
 /* card tail */
 .tail { display:flex; flex-direction:column; gap:0.25rem; margin-top:0.35rem;
   font-size:0.86rem; color:var(--mute); }
-.tail .k { font-family:'JetBrains Mono',monospace; font-size:9px; letter-spacing:0.09em;
+.tail .k { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9px; letter-spacing:0.09em;
   text-transform:lowercase; color:#6f6b63; margin-right:0.4rem; }
 .tail .no-node { color:#8a7f74; font-style:italic; }
 .tail .note { color:#8a8478; }
-.byline { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.03em;
+.byline { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.03em;
   color:#5f5b54; margin-top:0.2rem; }
-.node { font-family:'JetBrains Mono',monospace; font-size:0.82rem; }
+.node { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:0.82rem; }
 
 /* transitions */
 ol.transitions { list-style:none; margin:1rem 0 0; padding:0; counter-reset:tr; }
 li.tr { border-top:1px solid #1b1915; padding:0.65rem 0 0.6rem; }
 .tr-head { display:flex; align-items:baseline; gap:0.4rem; flex-wrap:wrap; }
 .arrow { color:#6f6b63; }
-.tr-n { margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:10px;
+.tr-n { margin-left:auto; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px;
   color:var(--accent); }
 .tr-outcomes { display:flex; gap:0.35rem; flex-wrap:wrap; margin:0.4rem 0 0.25rem; }
-.oc { font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.04em;
+.oc { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.04em;
   padding:0.12rem 0.4rem; border:1px solid #2b2823; color:var(--mute); }
 .oc-silence { color:#8c887f; }
 .oc-answered { color:#9ec4a8; border-color:#1f2e22; }
@@ -190,8 +249,8 @@ li.tr { border-top:1px solid #1b1915; padding:0.65rem 0 0.6rem; }
 .oc-doubled-down { color:#d99880; border-color:#3a221c; }
 .oc-agreement { color:#b8b0e0; border-color:#2a2640; }
 .oc-unknown { color:#6f6b63; border-style:dashed; }
-.tr-moves { font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#6f6b63; }
-.tr-examples { font-family:'JetBrains Mono',monospace; font-size:9.5px; margin-top:0.2rem; }
+.tr-moves { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px; color:#6f6b63; }
+.tr-examples { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:9.5px; margin-top:0.2rem; }
 
 /* edge table */
 table.edges td { padding:0.5rem 0.7rem 0.5rem 0; border-bottom:1px solid #1b1915;
@@ -199,11 +258,11 @@ table.edges td { padding:0.5rem 0.7rem 0.5rem 0; border-bottom:1px solid #1b1915
 .edge-sides .side { display:block; }
 .edge-sides .arrow { display:block; color:#6f6b63; line-height:1.2; }
 table.edges td:last-child { white-space:nowrap; }
-.side-id { display:block; font-family:'JetBrains Mono',monospace; font-size:8.5px;
+.side-id { display:block; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:8.5px;
   color:#5f5b54; }
 .side-node { font-size:0.85em; }
 .edge-note { display:block; font-size:0.85rem; color:#8a8478; margin-top:0.25rem; max-width:42em; }
-.basis-mini { display:block; font-family:'JetBrains Mono',monospace; font-size:8.5px;
+.basis-mini { display:block; font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:8.5px;
   color:#5f5b54; margin-top:0.15rem; }
 
 /* footer */
@@ -235,7 +294,7 @@ footer.footer li { margin:0 0 0.55rem; color:#bdb7ab; font-size:0.95rem; max-wid
    one layout difference a reader would notice against the page they came from. */
 .site-header-right { display:flex; align-items:center; gap:1.25rem; }
 .site-nav { display:flex; gap:1.5rem; }
-.site-nav a { font-family:'JetBrains Mono','Courier New',monospace; font-size:11px;
+.site-nav a { font-family:'IBM Plex Mono','JetBrains Mono','Courier New',monospace; font-size:11px;
   letter-spacing:0.08em; text-transform:lowercase; color:var(--mute);
   border-bottom:1px solid transparent; padding-bottom:2px;
   transition:color 180ms ease, border-color 180ms ease; }
@@ -243,11 +302,11 @@ footer.footer li { margin:0 0 0.55rem; color:#bdb7ab; font-size:0.95rem; max-wid
 .site-nav a.active { color:var(--accent); border-bottom-color:var(--accent); }
 .site-title { font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:1.55rem;
   margin:0; letter-spacing:-0.005em; }
-.site-counts { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--mute);
+.site-counts { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px; color:var(--mute);
   letter-spacing:0.05em; }
 /* what this page is, in one line, before any number */
 .site-intro { padding-top:2rem; }
-.site-note { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.02em;
+.site-note { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:11px; letter-spacing:0.02em;
   color:var(--oppose); border-left:2px solid var(--oppose-dim); padding-left:0.7rem;
   line-height:1.65; margin:0 0 1.1rem; max-width:46em; }
 .site-note.published { color:var(--meta); border-left-color:var(--meta-dim); }
@@ -265,13 +324,13 @@ details.fold { border-bottom:1px solid var(--rule); padding:1.4rem 0; }
 details.fold > summary { cursor:pointer; list-style:none; display:flex; align-items:baseline;
   gap:0.9rem; flex-wrap:wrap; padding:0.2rem 0; }
 details.fold > summary::-webkit-details-marker { display:none; }
-details.fold > summary::before { content:"▸"; font-family:'JetBrains Mono',monospace;
+details.fold > summary::before { content:"▸"; font-family:'IBM Plex Mono','JetBrains Mono',monospace;
   font-size:10px; color:var(--mute); transition:color 150ms ease; }
 details.fold[open] > summary::before { content:"▾"; color:var(--accent); }
 details.fold > summary:hover::before { color:var(--accent); }
 details.fold > summary:focus-visible { outline:1px solid var(--accent); outline-offset:3px; }
 .fold-title { font-weight:500; font-size:1.3rem; letter-spacing:-0.005em; color:var(--ink); }
-.fold-note { font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em;
+.fold-note { font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10px; letter-spacing:0.05em;
   color:var(--mute); }
 details.fold[open] > summary { margin-bottom:0.9rem; }
 .fold-body > .panel-note, .fold-body > .lede { margin-top:0; }
@@ -281,7 +340,7 @@ body.high-contrast .fold-title { color:#1A1A1A; }
    One screen of cards instead of 298. In rwe.html's register: mono, one-pixel rules,
    lowercase, the accent only on hover and on the disabled state's absence. */
 .pager { display:flex; align-items:center; gap:0.9rem; flex-wrap:wrap;
-  font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.04em;
+  font-family:'IBM Plex Mono','JetBrains Mono',monospace; font-size:10.5px; letter-spacing:0.04em;
   color:var(--mute); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
   padding:0.55rem 0; margin:0 0 1.2rem; }
 #pager-bottom { margin:1.4rem 0 0; }
@@ -306,15 +365,12 @@ body.high-contrast .pg-btn, body.high-contrast .pg-field select { border-color:#
 body.high-contrast .pg-status { color:#1A1A1A; }
 
 /* ---------------------------------------------------------------- reading modes
-   **Copied from rwe.html, and the copy is the point.** The examples page offers a
-   reader four ways to look at it -- standard, legible, high-contrast, both -- and this
-   page is the same genre (quoted comments with sources). A reader who needs the site's
-   legible type lost it the moment they opened the tab, which is the one way this page
-   did NOT belong to the library it sits beside.
-
-   The mode names, the button styling, the body classes and the storage key are rwe's,
-   so a choice made on /rwe follows the reader here instead of being re-made. `arglib-rwe-mode`
-   is the site's own key; a test reads it out of rwe.html so a rename there fails here. */
+   **The library index's two axes, since the 2026-11-19 ruling.** LEGIBLE and
+   HIGH-CONTRAST are independent toggles (the render_mode_script derives the `both`
+   combination), stored under `arglib-mode` -- the same key the index and the flagship
+   use. The first build copied rwe.html's four exclusive presets and `arglib-rwe-mode`;
+   the restyle replaced both. The body classes and the high-contrast palette below are
+   kept and answer to the same two axes. */
 .mode-toggle { display:flex; gap:0.4rem; }
 .mode-toggle button {
   font-family:'JetBrains Mono', monospace;
@@ -367,20 +423,113 @@ body.high-contrast .status, body.high-contrast .site-note { color:#8B3A20; }
   .mode-toggle { gap:0.3rem; }
   .mode-toggle button { font-size:9.5px; padding:0.3rem 0.45rem; }
 }
+
+/* ============================================================================
+   HOUSE CHROME (2026-11-20) -- the mundane tier in the library's clothes.
+   The layer (/wuld-layer.css) supplies the frame, chin, vignette, vfx tier,
+   sound and walkthrough. What it cannot supply is this page's palette and its
+   type, because the layer restyles by VARIABLE and this page declared its own
+   four hex values. The overlay below redefines those variables to the ones
+   `/` (the Refusal Libraries index) actually computes, and moves the page's
+   type onto IBM Plex Mono, which is what every other surface on
+   library.wuld.ink reads in. It is an overlay, not a rewrite: every rule the
+   page already had still applies, and what changes is the value it resolves to.
+   ============================================================================ */
+:root{
+  /* measured from the live `/` on 2026-11-20 with getComputedStyle */
+  --bg:#0b0b0c; --fg:#decbbf; --panel:#101012; --line:#1e1e21;
+  --dim:#a6a096; --faint:#88847c; --accent:#f2495d;
+  /* this page's own names, re-pointed at the library's */
+  --ink:var(--fg); --mute:var(--dim); --rule:#26262a;
+  --card:#101012; --card-border:#232327; --pill:#17171a;
+  /* polarity keeps its three meanings; the washes are lifted one step so they
+     read as tinted panels on the library's darker ground rather than as cards */
+  --oppose:#e0604f; --oppose-dim:#5a201a;
+  --support:#c8b070; --support-dim:#4a3f1e;
+  --meta:#9ec4a8; --meta-dim:#1f3a2c;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+body{
+  font-family:var(--mono);
+  font-size:13px; line-height:1.62; letter-spacing:.006em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+/* The quotation is the one place the mono stack is asked to do prose's work. It
+   already does it on the flagship: every response body there is Plex Mono. Slow
+   the leading and stop hyphenating so a long comment reads as speech, not as code. */
+blockquote.quote{ font-size:13.5px; line-height:1.72; hyphens:none; }
+h1, h2, h3, .site-title{ letter-spacing:-.01em; }
+code, .mono{ font-size:.92em; }
+.wrap, main, header.hero, footer.footer{ max-width:46rem; }
+/* The page opens on its title, not on a filter bar. The hero is the address of the
+   thing; the controls belong under it where the library puts its. */
+header.hero{ padding-top:2.2rem; padding-bottom:1.3rem; }
+h1{ font-size:1.5rem; font-weight:500; letter-spacing:-.015em; }
+.standfirst{ font-size:.95rem; color:var(--fg); line-height:1.65; }
+.kicker, .stamp, .status, .jump, .panel h3.sub{ font-size:10.5px; letter-spacing:.1em; }
+.panel h2{ font-size:1.05rem; letter-spacing:.01em; }
+.panel h3.sub{ text-transform:uppercase; }
+.status{ color:var(--accent); border-left-color:var(--accent); }
+a{ color:var(--fg); }
+a:hover{ color:var(--accent); }
+/* the layer's own nav rules are scoped to `nav.top-nav`; this page's bar is
+   `.site-nav` inside the sticky header, so the lip inset is restated for it */
+html.wz-on .site-header{ top:calc(var(--wz-lip-y) + 2px); }
+/* the same two elements the layer insets as `nav.top-nav`: the sticky bar is pinned to
+   the viewport's top edge and under the lip it would be a bar with its first line cut */
+html.wz-on .controls, html.wz-on .filter-bar, html.wz-on .site-header{
+  top:calc(var(--wz-lip-y) + 2px);
+}
+/* ONE PAGER, NOT TWO -- FOR A READER, NOT FOR THE SCRIPT. `render_pager` is called at the
+   top and at the bottom of the list, and above the list the second copy is redundant: 28
+   thread options, a page counter and a page-size select, twice on one screen. Below the
+   list it earns its place, because a reader at the end needs the way onward.
+   It stays in the accessibility tree and off the screen rather than `display:none`: the
+   page script reads every one of its controls at start-up (`if (!fp || !fm || !fs ||
+   !cards.length) return;`) and a hidden element with `display:none` is still queryable,
+   but a reader who tabs should not land in a control they cannot see -- so it is moved
+   out of view, and the bottom copy stays the one anybody operates. */
+html.wz-on #pager-top{
+  position:absolute; width:1px; height:1px; margin:-1px; padding:0;
+  overflow:hidden; clip-path:inset(50%); border:0;
+  /* THE FIRST ELEMENT WITH AN ID IS THE FIRST THING THE LAYER FINDS. Measured: once the
+     intro moved above the controls, the layer put the page at y=2849 on load, and y=2849
+     was exactly where this nav sat -- a landmark-less page is, under HTML's rules, scrolled
+     to its first element with an id when no fragment is named. `#top` on <body> used to
+     spare this page (the browser scrolls to that, which is the top) until this nav landed
+     above it; a 0px abspos box here would inherit the same problem. So this nav is NOT an
+     anchor candidate: no id to target, and the bottom pager, which keeps its id, is the
+     one a fragment reaches. */
+  visibility:hidden;
+}
+html.wz-on #pager-top{ --pager-top-hidden:1; }
+.controls-head{ font-weight:500; font-size:1.05rem; letter-spacing:.01em;
+  margin:1.9rem 0 .2rem; padding-top:1.2rem; border-top:1px solid var(--rule); }
+/* THE OLD FACE, RETIRED. The page was built to rwe.html's stacks and it still declares
+   them -- JetBrains Mono on every label, Inter on the cards, EB Garamond on the heads.
+   A rule that sets the body stack reaches only what inherits from body, and 6,189
+   elements did not: measured, JetBrains Mono still won on them after the first pass.
+   Rather than hunt the list (the failure the layer's own type file records a whole
+   attempt and a regression for), the retired names are remapped where they are looked
+   up: both are monospaced faces, so the metrics hold and nothing reflows unexpectedly. */
+@supports (font-family: 'IBM Plex Mono'){
+  body, .card, .panel, header.hero, footer.footer{ font-family:var(--mono); }
+}
 </style>
 </head>
 <body id="top" class="site">
+<div class="wz-stage">
 <header class="site-header">
 <div class="site-header-left">
 <nav class="site-nav">
       <a href="/">library</a>
-      <a href="rwe.html">examples</a>
-      <a href="combined#/coda">coda</a>
+      <a href="/rwe">examples</a>
+      <a href="/combined#/coda">coda</a>
 </nav>
 <h1 class="site-title">The Mundane Tier</h1>
 </div>
 <div class="site-header-right">
-<div class="mode-toggle" id="mode-toggle" role="group" aria-label="reading mode"><button id="mode-standard" type="button" class="active">standard</button><button id="mode-legible" type="button">legible</button><button id="mode-hc" type="button">high-contrast</button><button id="mode-both" type="button">both</button></div>
+<div class="mode-toggle" id="mode-toggle" role="group" aria-label="reading mode"><button id="mode-legible" type="button" aria-pressed="false" data-axis="legible">legible</button><button id="mode-hc" type="button" aria-pressed="false" data-axis="high-contrast">high-contrast</button></div>
 <span class="site-counts">365 comments · 7 surfaces · 181 exchanges</span>
 </div>
 </header>
@@ -388,7 +537,7 @@ body.high-contrast .status, body.high-contrast .site-note { color:#8B3A20; }
 <section class="panel site-intro">
 <p class="site-note">research build — <strong>not published</strong>. 7 of 7 readiness bars are met and the live site does not link here. This tab is the page in the site's own chrome, staged outside the site tree so it can be looked at before anyone is asked to publish it.</p>
 <p class="standfirst">Objections, rebuttals and what the reply drew back — filed by hand from seven surfaces, each one quoted verbatim with its source, the move it makes, and the library node it maps to where one fits.</p>
-<p class="stamp">built 2026-10-30T21:58:47Z from <code>artifacts/rwe-mundane/rows.jsonl</code> (365 rows) and <code>edges.jsonl</code> (181 edges) · judged by deck-session-2026-10-29, deck-for-titan, deck-session-2026-10-30, deck-sample-2026-10-30</p>
+<p class="stamp">built 2026-12-19T22:34:55Z from <code>artifacts/rwe-mundane/rows.jsonl</code> (365 rows) and <code>edges.jsonl</code> (181 edges) · judged by deck-session-2026-10-29, deck-for-titan, deck-session-2026-10-30, deck-sample-2026-10-30</p>
 <p class="jump"><a href="#numbers">the numbers</a> · <a href="#gap">filed vs available</a> · <a href="#examples">the examples</a> · <a href="#transitions">what happened next</a> · <a href="#edges">all exchanges</a> · <a href="#provenance">provenance</a></p>
 </section>
 <section class="panel orient">
@@ -409,8 +558,8 @@ body.high-contrast .status, body.high-contrast .site-note { color:#8B3A20; }
 <div class="tile"><span class="tile-n">364</span><span class="tile-label">median length</span><span class="tile-note">3,565 longest · 33 over 1,200</span></div>
 </div>
 <h3 class="sub">polarity <span class="sub-note">the field the router has never produced</span></h3>
-<div class="bar" role="img" aria-label="polarity: OPPOSE 156 · SUPPORT 185 · META 24"><span class="seg pol-OPPOSE" style="width:42.74%" title="OPPOSE: 156">156</span><span class="seg pol-SUPPORT" style="width:50.68%" title="SUPPORT: 185">185</span><span class="seg pol-META" style="width:6.58%" title="META: 24">24</span></div>
-<p class="bar-legend">OPPOSE 156 · SUPPORT 185 · META 24</p>
+<div class="bar" role="img" aria-label="polarity: OPPOSE 156 · SUPPORT 185 · META 24" style="--oppose-share:0.4274; --support-share:0.5068; --scale:1.9730"><span class="seg pol-OPPOSE" title="OPPOSE: 156 of 365"></span><span class="seg pol-SUPPORT" title="SUPPORT: 185 of 365"></span><span class="seg pol-META" title="META: 24 of 365"></span><div class="grain g0"></div><div class="grain g25"></div><div class="grain g50"></div><div class="grain g75"></div><div class="grain g100"></div><div class="axis" aria-hidden="true"></div><div class="ticks" aria-hidden="true"><span class="t-OPPOSE n-156"><span>156</span></span><span class="t-SUPPORT n-185"><span>185</span></span><span class="t-META n-24"><span>24</span></span></div></div>
+<p class="bar-legend"><span class="k-OPPOSE">OPPOSE</span> 156 · <span class="k-SUPPORT">SUPPORT</span> 185 · <span class="k-META">META</span> 24</p>
 <h3 class="sub">moves <span class="sub-note">the closed vocabulary, counted</span></h3>
 <table class="moves"><tbody>
 <tr><th scope="row">objection</th><td class="moves-bar"><span style="width:100.0%"></span></td><td class="moves-n">115</td></tr>
@@ -440,6 +589,7 @@ body.high-contrast .status, body.high-contrast .site-note { color:#8B3A20; }
 </tbody></table></div>
 <p>That gap is a reading backlog, not an absence of material. A thread is filed only after someone reads it, and these numbers are what has been read. A surface missing from this page is a surface nobody has read yet, not a surface where nobody objects.</p>
 </section>
+<h2 class="controls-head">The examples</h2>
 <div class="filter-bar" id="filters">
 <span class="filter-label">polarity</span>
 <select id="f-polarity" aria-label="filter by polarity"><option value="">all</option><option value="OPPOSE">OPPOSE (156)</option><option value="SUPPORT">SUPPORT (185)</option><option value="META">META (24)</option></select>
@@ -6922,12 +7072,12 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
 <li><strong>Quotations are the capture's text.</strong> Escaped for HTML, never truncated in the DOM, never re-wrapped. Where a comment is long it is clamped visually and the whole text is still in the file.</li>
 <li><strong>Dates say where they came from.</strong> A date is shown as <code>relative date</code> when the capture gave a relative timestamp and the date was derived from it. A derived date presented as a stated one would be the lie that field exists to prevent.</li>
 <li><strong>The labels are a judgement, not a measurement.</strong> 4 seats filed these rows (<code>deck-sample-2026-10-30</code>, <code>deck-session-2026-10-29</code>, <code>deck-session-2026-10-30</code>, <code>deck-for-titan</code>), and each row was judged once — so there is still no inter-rater check: two seats filing different rows is more reading, not a measure of agreement. A seat named <code>deck-for-titan</code> is a stand-in for a machine that could not be reached, not a second independent reader. The judged times run 2026-10-29T20:15:54Z to 2026-10-30T05:45:10Z.</li>
-<li><strong>Nothing is fetched when you open this.</strong> The page makes no network request; the only outbound links are the sources themselves and the library nodes.</li>
+<li><strong>This page fetches exactly two things: the library's display layer.</strong> <code>wuld-layer.css</code> and <code>wuld-layer.js</code> from the site's own origin carry the frame, the chin, the display tiers and the sound that every other page on library.wuld.ink wears; they are loaded rather than copied, so the tier cannot drift from the library it belongs to. Nothing else is requested: no analytics, no fonts from a third party beyond the one the layer sets its own type in, no image, no fetch. <code>--check</code> refuses a build that adds a third request, and the only outbound links are the sources themselves and the library nodes.</li>
 <li><strong>This is a research build, not a publication.</strong> It is written outside the site tree, carries <code>noindex</code>, and is <code>--build --public</code>-gated on the readiness bars in <code>tools/mundane_page.py</code>; a build that asks to be public refuses while any bar is unmet. <code>--readiness</code> prints which bars those are.</li>
 <li><strong>A move with no node is a gap, not a verdict.</strong> An unmapped row means the library has no node, or no written variation of one, for that move yet. It does not mean the move cannot be answered — the variation has not been written. The cards say <em>not yet mapped</em> for that reason.</li>
 <li><strong>Absence is not evidence.</strong> A move missing here may be everywhere in the world; a surface missing here is unread, not empty.</li>
 </ul>
-<p class="small">Collection <code>rwe-mundane</code> · schema <code>mundane-page/1</code> · built 2026-10-30T21:58:47Z · <a href="#top">back to top</a></p>
+<p class="small">Collection <code>rwe-mundane</code> · schema <code>mundane-page/1</code> · built 2026-12-19T22:34:55Z · <a href="#top">back to top</a></p>
 </footer>
 <script type="application/json" id="mundane-stats">{
  "available": {
@@ -6941,7 +7091,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
   "threads": 9,
   "with_parent": 1873
  },
- "built_at": "2026-10-30T21:58:47Z",
+ "built_at": "2026-12-19T22:34:55Z",
  "collection": "rwe-mundane",
  "commenters": 252,
  "date_basis": {
@@ -9798,7 +9948,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
     return size === 0 ? 1 : Math.max(1, Math.ceil(live.length / size));
   }
 
-  function draw() {
+  function draw(paged) {
     var last = pageCount() - 1;
     if (page > last) page = last;
     if (page < 0) page = 0;
@@ -9829,8 +9979,16 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
       if (next) next.disabled = page >= pageCount() - 1;
     });
     if (showing) showing.textContent = live.length + ' of ' + cards.length + ' examples';
+    /* PAGING IS NOT NAVIGATION (2026-11-20). Two defects in one line, both measured.
+       (1) It ran on the FIRST draw too, so opening the page at all rewrote the address
+       to `#examples`; with the intro now above the controls, that is a whole-document
+       fragment navigation to the examples div -- the browser scrolled 2,849px past the
+       title on load, which is the one thing the hero was moved up to prevent.
+       (2) It used `replaceState`, which a fragment navigation does not respect the way
+       `pushState` can: the jump is performed either way. The address is only rewritten
+       when the READER pages, so a first load is never a navigation. */
     var hash = '#' + (page > 0 ? 'p' + (page + 1) : 'examples');
-    if (window.location.hash !== hash) {
+    if (paged && window.location.hash !== hash) {
       try { history.replaceState(null, '', hash); } catch (e) {}
     }
   }
@@ -9862,7 +10020,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
     draw();
   }
 
-  function go(delta) { page += delta; draw(); window.scrollTo(0, 0); }
+  function go(delta) { page += delta; draw(true); window.scrollTo(0, 0); }
 
   ['top', 'bottom'].forEach(function (where) {
     var prev = document.getElementById('pg-prev-' + where);
@@ -9881,7 +10039,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
         var first = live.findIndex(function (c) { return c.dataset.thread === target.thread; });
         if (first < 0) { jump.value = ''; return; }
         page = size === 0 ? 0 : Math.floor(first / size);
-        draw();
+        draw(true);
         var shown = live[first];
         var el = shown && document.getElementById(shown.id);
         if (el) el.scrollIntoView({block: 'center'});
@@ -9897,7 +10055,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
           var other = document.getElementById('pg-size-' + w);
           if (other) other.value = String(size);
         });
-        draw();
+        draw(true);
       });
     }
   });
@@ -9922,6 +10080,17 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
     draw();
   }
   window.addEventListener('hashchange', fromHash);
+  /* `#examples` is an in-page link, not a page state. Left in the address, the next
+     replaceState changes the fragment, and a changed fragment is a fragment navigation --
+     the browser jumps again. So the jump is performed once and the fragment is dropped, and
+     the address only ever carries `#pN` (which `fromHash` reads) or nothing. */
+  function dropInPlaceFragment() {
+    var m = /^#p([0-9]+)$/.test(window.location.hash || '');
+    if (!m && window.location.hash) {
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+    }
+  }
+  window.addEventListener('hashchange', dropInPlaceFragment);
   apply(false);
   if (incoming) {
     page = Math.max(0, parseInt(incoming[1], 10) - 1);
@@ -9932,7 +10101,7 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
 <script>
 (function () {
   'use strict';
-  var KEY = 'arglib-rwe-mode';
+  var KEY = 'arglib-mode';
   function setMode(mode, save) {
     document.body.classList.remove('legible', 'high-contrast');
     if (mode === 'legible') document.body.classList.add('legible');
@@ -9941,11 +10110,11 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
       document.body.classList.add('legible');
       document.body.classList.add('high-contrast');
     }
-    document.querySelectorAll('.mode-toggle button').forEach(function (b) {
-      b.classList.remove('active');
-    });
-    var btn = document.getElementById('mode-' + (mode === 'high-contrast' ? 'hc' : mode));
-    if (btn) btn.classList.add('active');
+    var lOn = (mode === 'legible' || mode === 'both');
+    var hOn = (mode === 'high-contrast' || mode === 'both');
+    var lb = document.getElementById('mode-legible'), hb = document.getElementById('mode-hc');
+    if (lb) { lb.classList.toggle('active', lOn); lb.setAttribute('aria-pressed', lOn ? 'true' : 'false'); }
+    if (hb) { hb.classList.toggle('active', hOn); hb.setAttribute('aria-pressed', hOn ? 'true' : 'false'); }
     if (save) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
   }
   function restore() {
@@ -9953,15 +10122,31 @@ Where does your extreme antinatalism come from?? It reminds me of Bill Gates tbh
     try { mode = localStorage.getItem(KEY) || 'standard'; } catch (e) {}
     setMode(mode, false);
   }
+  /* TWO AXES, NOT FOUR PRESETS (2026-11-20). LEGIBLE is the typography axis and
+     HIGH-CONTRAST the contrast + polarity axis; the four mode strings are their four
+     combinations. Flip one axis, derive the mode string. This is the flagship's
+     `toggleModeAxis` verbatim -- commented there as "two toggles, not four buttons" since
+     the 2026-09-12 pin move -- and the library index carries it too, so all three now
+     flip the same two axes stored under the same key. */
+  function axisState() {
+    return { l: document.body.classList.contains('legible'),
+             h: document.body.classList.contains('high-contrast') };
+  }
+  function toggleAxis(axis) {
+    var st = axisState();
+    if (axis === 'legible') st.l = !st.l;
+    else if (axis === 'high-contrast') st.h = !st.h;
+    setMode(st.l && st.h ? 'both' : st.l ? 'legible' : st.h ? 'high-contrast' : 'standard', true);
+  }
   document.querySelectorAll('.mode-toggle button').forEach(function (b) {
     b.addEventListener('click', function () {
-      var id = b.id.replace('mode-', '');
-      setMode(id === 'hc' ? 'high-contrast' : id, true);
+      toggleAxis(b.getAttribute('data-axis') || b.id.replace('mode-', ''));
     });
   });
   restore();
   window.addEventListener('pageshow', restore);
 })();
 </script>
+</div>
 </body>
 </html>
